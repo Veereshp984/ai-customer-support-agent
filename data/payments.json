@@ -1,0 +1,42 @@
+[
+  {
+    "transaction_id": "TXN5001",
+    "order_id": "ORD1001",
+    "customer_id": "CUST1001",
+    "amount": 55000,
+    "payment_status": "success",
+    "payment_date": "2026-11-25"
+  },
+  {
+    "transaction_id": "TXN5002",
+    "order_id": "ORD1001",
+    "customer_id": "CUST1001",
+    "amount": 55000,
+    "payment_status": "success",
+    "payment_date": "2026-11-25"
+  },
+  {
+    "transaction_id": "TXN5003",
+    "order_id": "ORD1002",
+    "customer_id": "CUST1002",
+    "amount": 30000,
+    "payment_status": "success",
+    "payment_date": "2026-11-22"
+  },
+  {
+    "transaction_id": "TXN5004",
+    "order_id": "ORD1003",
+    "customer_id": "CUST1001",
+    "amount": 5000,
+    "payment_status": "pending",
+    "payment_date": "2026-11-29"
+  },
+  {
+    "transaction_id": "TXN5005",
+    "order_id": "ORD1004",
+    "customer_id": "CUST1003",
+    "amount": 2500,
+    "payment_status": "success",
+    "payment_date": "2026-11-26"
+  }
+]

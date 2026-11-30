@@ -1,0 +1,82 @@
+﻿
+Test: Agent repeated tool-call protection
+
+========== AGENT PLAN ==========
+{
+    "goal": "Investigate customer issue",
+    "steps": [
+        {
+            "step": 1,
+            "action": "Find customer",
+            "tool": "lookup_customer"
+        }
+    ]
+}
+
+========== ITERATION 1 ==========
+
+Executing tool: lookup_customer
+
+Tool execution result:
+{'tool_name': 'lookup_customer', 'arguments': {'customer_id': 'CUST1001'}, 'result': {'success': False, 'error': 'Customer database unavailable.'}}
+
+========== ITERATION 2 ==========
+
+Executing tool: lookup_customer
+Repeated failed tool call blocked.
+
+Tool execution result:
+{'tool_name': 'lookup_customer', 'arguments': {'customer_id': 'CUST1001'}, 'result': {'success': False, 'error': 'This exact tool call has already failed. Choose another approach or explain the limitation.'}}
+
+========== ITERATION 3 ==========
+
+========== FINAL RESPONSE ==========
+
+========== STRUCTURED JSON REPORT ==========
+{
+    "status": "needs_attention",
+    "customer_request": "Please investigate my order.",
+    "goal": "Investigate customer issue",
+    "investigation_summary": [],
+    "tools_used": [
+        "lookup_customer"
+    ],
+    "execution_trace": [
+        {
+            "iteration": 1,
+            "tool": "lookup_customer",
+            "arguments": {
+                "customer_id": "CUST1001"
+            },
+            "success": false,
+            "result": {
+                "success": false,
+                "error": "Customer database unavailable."
+            }
+        },
+        {
+            "iteration": 2,
+            "tool": "lookup_customer",
+            "arguments": {
+                "customer_id": "CUST1001"
+            },
+            "success": false,
+            "result": {
+                "success": false,
+                "error": "This exact tool call has already failed. Choose another approach or explain the limitation."
+            }
+        }
+    ],
+    "support_ticket": null,
+    "final_response": "I could not retrieve customer details because the customer lookup tool failed.",
+    "generated_at": "2026-11-30T10:28:28.733513Z"
+}
+
+Final agent response:
+I could not retrieve customer details because the customer lookup tool failed.
+
+Execution trace:
+{'iteration': 1, 'tool': 'lookup_customer', 'arguments': {'customer_id': 'CUST1001'}, 'success': False, 'result': {'success': False, 'error': 'Customer database unavailable.'}, 'validation_rejected': False}
+{'iteration': 2, 'tool': 'lookup_customer', 'arguments': {'customer_id': 'CUST1001'}, 'success': False, 'result': {'success': False, 'error': 'This exact tool call has already failed. Choose another approach or explain the limitation.'}, 'validation_rejected': False}
+
+All agent recovery assertions passed!

@@ -1,0 +1,47 @@
+[
+  {
+    "policy_id": "POL001",
+    "category": "refund",
+    "title": "Duplicate Payment Policy",
+    "description": "If a customer is charged multiple times for a single order, verify all successful transactions and confirm whether they represent duplicate charges.",
+    "resolution": "Once a duplicate charge is verified, escalate the case to the billing team for refund processing.",
+    "department": "Billing Team",
+    "priority": "high"
+  },
+  {
+    "policy_id": "POL002",
+    "category": "delivery",
+    "title": "Delayed Delivery Policy",
+    "description": "Customers can raise a delivery complaint when an order has not arrived by its expected delivery date.",
+    "resolution": "Verify the shipment status and expected delivery date. If the order is overdue, escalate the issue to the logistics team.",
+    "department": "Logistics Team",
+    "priority": "medium"
+  },
+  {
+    "policy_id": "POL003",
+    "category": "cancellation",
+    "title": "Order Cancellation Policy",
+    "description": "Customers may request cancellation while an order is still processing. Orders that have already shipped may require a return request instead.",
+    "resolution": "Check the current order status before recommending cancellation.",
+    "department": "Order Management Team",
+    "priority": "medium"
+  },
+  {
+    "policy_id": "POL004",
+    "category": "refund",
+    "title": "Refund Processing Policy",
+    "description": "Refund requests must be verified against the original payment transaction and order details before processing.",
+    "resolution": "Forward verified refund requests to the billing team. Do not promise a refund before approval.",
+    "department": "Billing Team",
+    "priority": "high"
+  },
+  {
+    "policy_id": "POL005",
+    "category": "account",
+    "title": "Customer Account Verification Policy",
+    "description": "Customer identity must be verified before disclosing personal account information or order details.",
+    "resolution": "Verify the customer using their registered customer ID or another approved verification method.",
+    "department": "Customer Support Team",
+    "priority": "high"
+  }
+]
