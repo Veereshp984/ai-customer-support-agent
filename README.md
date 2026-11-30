@@ -16,6 +16,7 @@ Instead of following a fixed sequence of operations, the agent understands a cus
 - **Error Recovery:** Detects tool failures and prevents repeated identical failed calls.
 - **Privacy Protection:** Redacts sensitive customer information from reports and terminal logs.
 - **Structured Reporting:** Generates a structured JSON support report and a customer-facing response.
+- **Streamlit Dashboard:** Provides a web interface to submit requests, inspect investigation results, and download reports.
 
 ## 🏗️ Architecture
 
@@ -29,9 +30,11 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the system architecture diagram and d
 |---|---|
 | Python | Core application |
 | Groq API | LLM-powered planning and tool selection |
+| Streamlit | Web dashboard |
 | JSON | Synthetic customer, order, payment, and policy data |
 | Pydantic | Structured report models and validation |
 | python-dotenv | Environment variable management |
+| pytest | Automated testing |
 
 ## 📁 Project Structure
 
@@ -72,21 +75,31 @@ customer-support-agent/
 ├── tests/
 │
 ├── main.py
+├── app.py
 ├── config.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 ├── ARCHITECTURE.md
+├── DESIGN.md
 └── README.md
 ```
 
 ## ⚙️ Setup and Installation
 
+### Prerequisites
+
+- Python 3.10 or later
+- pip
+- Git
+- A Groq API key
+
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Veereshp984/ai-customer-support-agent.git
-cd customer-support-agent
+
+cd ai-customer-support-agent
 ```
 
 ### 2. Create a virtual environment
@@ -103,9 +116,17 @@ Activate it:
 .\venv\Scripts\Activate.ps1
 ```
 
+**Linux / macOS**
+
+```bash
+source venv/bin/activate
+```
+
 ### 3. Install dependencies
 
 ```bash
+python -m pip install --upgrade pip
+
 pip install -r requirements.txt
 ```
 
@@ -124,13 +145,37 @@ Get your API key from [Groq Console](https://console.groq.com/).
 
 Never commit your actual `.env` file to GitHub.
 
-### 5. Run the application
+### 5. Run the CLI application
 
 ```bash
 python main.py
 ```
 
 Enter a customer support request when prompted.
+
+### 6. Run the Streamlit Dashboard
+
+To launch the web interface:
+
+```bash
+streamlit run app.py
+```
+
+Open the URL displayed in the terminal, usually:
+
+```text
+http://localhost:8501
+```
+
+The dashboard allows users to:
+
+- Submit customer support requests.
+- Explore synthetic demo customer records.
+- View the LLM-generated investigation plan.
+- Inspect tool execution results.
+- Review the final customer-facing response.
+- View support ticket details.
+- Download the structured JSON investigation report.
 
 ## 💬 Example Usage
 
@@ -198,7 +243,13 @@ The `logs/` directory contains sample executions:
 
 ## 🧪 Running Tests
 
-Run individual tests using:
+Run the complete automated test suite:
+
+```bash
+python -m pytest -q
+```
+
+Run individual tests when needed:
 
 ```bash
 python -m tests.test_agent
