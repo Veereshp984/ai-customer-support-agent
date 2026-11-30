@@ -30,6 +30,7 @@ def test_executor():
     )
 
     message = response.choices[0].message
+    investigation_results = {}
 
     if message.tool_calls:
 
@@ -37,10 +38,21 @@ def test_executor():
 
             print("\nLLM selected:", tool_call.function.name)
 
-            result = execute_llm_tool_call(tool_call)
+            result = execute_llm_tool_call(
+                tool_call,
+                investigation_results
+            )
 
             print("\nTool execution result:")
             print(result)
+
+            tool_result = result.get("result", result)
+
+            if (
+                isinstance(tool_result, dict)
+                and tool_result.get("success") is True
+            ):
+                investigation_results[tool_call.function.name] = tool_result
 
     else:
         print("LLM did not request a tool.")

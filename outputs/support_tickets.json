@@ -20,5 +20,71 @@
         "investigation_summary": "Possible duplicate payment detected for order ORD1001; two successful transactions of \u20b955,000 each. Billing team verification required.",
         "status": "open",
         "created_at": "2026-11-30T16:00:00.791853+05:30"
+    },
+    {
+        "ticket_id": "TKT-5B79386C",
+        "customer_id": "CUST1001",
+        "order_id": "ORD1001",
+        "issue": "Customer reports being charged twice for a laptop purchase. Payment amount \u20b955,000 appears twice in transaction records.",
+        "department": "Billing Team",
+        "priority": "high",
+        "investigation_summary": "Possible duplicate payment detected for order ORD1001; two successful transactions of \u20b955,000 each. Billing team verification required.",
+        "status": "open",
+        "created_at": "2026-11-30T16:28:21.515597+05:30"
+    },
+    {
+        "ticket_id": "TKT-19757F76",
+        "customer_id": "CUST1001",
+        "order_id": "ORD1001",
+        "issue": "Customer reports being charged twice for the same laptop purchase. Order amount \u20b955,000 appears deducted twice from the account on 2026-11-25.",
+        "department": "Billing Team",
+        "priority": "high",
+        "investigation_summary": "Possible duplicate payment detected for order ORD1001. Two successful transactions of \u20b955,000 each on the same date were found. Further verification by Billing Team is required.",
+        "status": "open",
+        "created_at": "2026-11-30T16:32:43.029115+05:30"
+    },
+    {
+        "ticket_id": "TKT-6287334A",
+        "customer_id": "CUST1001",
+        "order_id": "ORD1001",
+        "issue": "Customer reports being charged twice for a laptop purchase of \u20b955,000. Payment records show two successful transactions of the same amount for the same order.",
+        "department": "Billing Team",
+        "priority": "high",
+        "investigation_summary": "Possible duplicate payment detected for order ORD1001; two successful transactions of \u20b955,000 each were found. Requires verification by Billing Team.",
+        "status": "open",
+        "created_at": "2026-11-30T16:41:23.156765+05:30"
+    },
+    {
+        "ticket_id": "TKT-ED3906A9",
+        "customer_id": "CUST1001",
+        "order_id": "ORD1001",
+        "issue": "Duplicate payment",
+        "department": "Billing Team",
+        "priority": "high",
+        "investigation_summary": "Two successful payments of Rs. 55000 were found for the same order.",
+        "status": "open",
+        "created_at": "2026-11-30T16:55:03.623445+05:30"
+    },
+    {
+        "ticket_id": "TKT-D2FB9BAD",
+        "customer_id": "CUST1001",
+        "order_id": "ORD1001",
+        "issue": "Duplicate payment",
+        "department": "Billing Team",
+        "priority": "high",
+        "investigation_summary": "Two successful payments of Rs. 55000 were found for the same order.",
+        "status": "open",
+        "created_at": "2026-11-30T17:03:32.463929+05:30"
+    },
+    {
+        "ticket_id": "TKT-16C3AC9E",
+        "customer_id": "CUST1001",
+        "order_id": "ORD1001",
+        "issue": "Customer reports that the amount of \u20b955,000 for order ORD1001 appears to have been deducted twice. Payment check shows two successful transactions of the same amount.",
+        "department": "Billing Team",
+        "priority": "high",
+        "investigation_summary": "Possible duplicate payment detected for order ORD1001; two successful transactions of \u20b955,000 each. Requires Billing Team verification.",
+        "status": "open",
+        "created_at": "2026-11-30T17:14:55.694064+05:30"
     }
 ]

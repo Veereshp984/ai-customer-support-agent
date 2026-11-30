@@ -11,19 +11,19 @@ def sanitize_sensitive_data(data, customer):
 
     sensitive_values = []
 
-    # Get the customer's full name and individual name parts.
+    # Collect the customer's name for redaction.
     customer_name = customer.get("name", "")
 
     if customer_name:
         sensitive_values.append(customer_name)
 
-        # Also redact first and last names individually.
+        # Redact individual name parts as well.
         sensitive_values.extend(
             part for part in customer_name.split()
             if len(part) > 1
         )
 
-    # Add email and phone number.
+    # Include contact details in the redaction list.
     sensitive_values.extend([
         customer.get("email"),
         customer.get("phone")
@@ -70,7 +70,7 @@ def sanitize_sensitive_data(data, customer):
 def run_agent(customer_request: str) -> dict:
     """Run the AI customer support agent and generate a report."""
 
-    # Step 1: Generate an action plan
+    # Generate the investigation plan.
     planning_result = create_plan(customer_request)
 
     if not planning_result["success"]:
@@ -81,7 +81,7 @@ def run_agent(customer_request: str) -> dict:
     print("\n========== AGENT PLAN ==========")
     print(json.dumps(plan, indent=4))
 
-    # Step 2: Initialize conversation history
+    # Set up the conversation history.
     messages = [
         {
             "role": "system",
@@ -144,17 +144,17 @@ def run_agent(customer_request: str) -> dict:
         }
     ]
 
-    # Step 3: Initialize investigation tracking
+    # Track investigation results and failures.
     investigation_results = {}
     execution_trace = []
     failed_tool_calls = set()
 
-    # Ticket retry control
+    # Track ticket creation retries.
     ticket_validation_rejections = 0
     ticket_execution_failed = False
     ticket_attempted = False
 
-    # Step 4: Start the bounded tool-calling loop
+    # Run the tool-calling loop with an iteration limit.
     max_iterations = 8
 
     for iteration in range(max_iterations):
@@ -171,14 +171,14 @@ def run_agent(customer_request: str) -> dict:
 
         message = response.choices[0].message
 
-        # Step 5: Check whether the LLM requested a tool
+        # Check whether the model requested a tool.
         if not message.tool_calls:
 
             print("\n========== FINAL RESPONSE ==========")
 
             final_response = message.content or ""
 
-            # Step 6: Extract actual ticket information
+            # Retrieve the ticket returned by the tool.
             ticket_result = investigation_results.get(
                 "create_support_ticket", {}
             )
@@ -188,7 +188,7 @@ def run_agent(customer_request: str) -> dict:
             if ticket_result.get("success"):
                 support_ticket = ticket_result.get("ticket")
 
-            # Step 7: Retrieve customer information for sanitization
+            # Retrieve customer details for data sanitization.
             customer_result = investigation_results.get(
                 "lookup_customer", {}
             )
@@ -216,7 +216,7 @@ def run_agent(customer_request: str) -> dict:
                     "until that verification is completed."
                 )
 
-            # Step 8: Sanitize sensitive information
+            # Remove sensitive customer information.
             sanitized_trace = sanitize_sensitive_data(
                 execution_trace, customer
             )
@@ -233,13 +233,13 @@ def run_agent(customer_request: str) -> dict:
                 plan, customer
             )
 
-            # Step 9: Prepare structured tool execution records
+            # Build the structured execution trace.
             report_trace = [
                 ToolExecution(**entry)
                 for entry in sanitized_trace
             ]
 
-            # Step 10: Determine actual investigation status
+            # Determine the final investigation status.
             # A rejected ticket validation is recoverable if the
             # corrected attempt succeeds. It is not an unresolved
             # tool failure.
@@ -259,7 +259,7 @@ def run_agent(customer_request: str) -> dict:
             if ticket_attempted and support_ticket is None:
                 report_status = "needs_attention"
 
-            # Step 11: Prepare the final support report
+            # Build the final support report.
             report = SupportReport(
                 status=report_status,
                 customer_request=sanitize_sensitive_data(
@@ -283,7 +283,7 @@ def run_agent(customer_request: str) -> dict:
                 final_response=sanitized_response
             )
 
-            # Step 12: Convert report into JSON
+            # Convert the report into JSON.
             report_data = report.model_dump(mode="json")
 
             print("\n========== STRUCTURED JSON REPORT ==========")
@@ -304,12 +304,12 @@ def run_agent(customer_request: str) -> dict:
                 "report": report_data
             }
 
-        # Step 13: Store assistant tool-call message
+        # Add the model's tool-call message to the conversation.
         messages.append(
             message.model_dump(exclude_none=True)
         )
 
-        # Step 14: Execute requested tools
+        # Execute the requested tools.
         for tool_call in message.tool_calls:
 
             tool_name = tool_call.function.name
@@ -407,7 +407,7 @@ def run_agent(customer_request: str) -> dict:
                     investigation_results
                 )
 
-            # Step 15: Extract actual tool result
+            # Extract the tool execution result.
             tool_result = result.get("result", result)
 
             tool_success = (
@@ -432,11 +432,11 @@ def run_agent(customer_request: str) -> dict:
                 elif tool_name == "create_support_ticket":
                     ticket_execution_failed = True
 
-            # Step 16: Store successful investigation results
+            # Save successful investigation results.
             if tool_success:
                 investigation_results[tool_name] = tool_result
 
-            # Step 17: Record execution trace
+            # Record the tool execution.
             trace_entry = {
                 "iteration": iteration + 1,
                 "tool": tool_name,
@@ -473,7 +473,7 @@ def run_agent(customer_request: str) -> dict:
 
             print(safe_result)
 
-            # Step 18: Send result back to Groq
+            # Return the tool result to the model.
             messages.append({
                 "role": "tool",
                 "tool_call_id": tool_call.id,
@@ -483,7 +483,7 @@ def run_agent(customer_request: str) -> dict:
                 )
             })
 
-    # Step 19: Handle iteration limit
+    # Stop safely when the iteration limit is reached.
     return {
         "success": False,
         "plan": sanitize_sensitive_data(plan, {}),
