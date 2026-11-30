@@ -85,7 +85,7 @@ customer-support-agent/
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/Veereshp984/ai-customer-support-agent.git
 cd customer-support-agent
 ```
 
